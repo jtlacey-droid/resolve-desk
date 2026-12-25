@@ -1,0 +1,18 @@
+PRAGMA foreign_keys=ON;
+CREATE TABLE IF NOT EXISTS metadata (id INTEGER PRIMARY KEY CHECK(id=1), next_id INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS tickets (
+    id INTEGER PRIMARY KEY, title TEXT NOT NULL, description TEXT NOT NULL,
+    requester TEXT NOT NULL, category TEXT NOT NULL, priority TEXT NOT NULL,
+    status TEXT NOT NULL, assignee TEXT NOT NULL, created TEXT NOT NULL,
+    updated TEXT NOT NULL, owner TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS events (
+    ticket_id INTEGER NOT NULL REFERENCES tickets(id) ON DELETE CASCADE,
+    seq INTEGER NOT NULL, time TEXT NOT NULL, text TEXT NOT NULL,
+    PRIMARY KEY(ticket_id,seq)
+);
+CREATE TABLE IF NOT EXISTS users (
+    email TEXT PRIMARY KEY, name TEXT NOT NULL,
+    role TEXT NOT NULL CHECK(role IN ('ADMIN','TECHNICIAN','EMPLOYEE')),
+    salt TEXT NOT NULL, hash TEXT NOT NULL
+);

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Resolve Desk — IT Support</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+<section id="auth-screen" class="auth-screen">
+  <div class="auth-card">
+    <div class="auth-brand"><span class="logo">R</span><strong>ResolveDesk</strong></div>
+    <h1 id="auth-heading">Sign in</h1><p class="muted">Enter your account to access the service desk.</p>
+    <form id="auth-form">
+      <div id="auth-error" role="alert"></div>
+      <label id="register-name" hidden>Full name<input name="name" maxlength="80" autocomplete="name"></label>
+      <label>Email<input name="email" type="email" required autocomplete="username" placeholder="admin@demo.local"></label>
+      <label>Password<input name="password" type="password" required autocomplete="current-password" maxlength="128" placeholder="Enter your password"></label>
+      <button class="primary" type="submit" id="auth-submit">Sign in</button>
+    </form>
+    <button class="text-button" id="auth-switch">Create an employee account</button>
+    <div class="demo-box"><strong>Try a demo account</strong><p>All three accounts use <code>DemoDesk2026!</code></p>
+      <div class="demo-buttons"><button class="secondary" data-demo="admin@demo.local">Admin</button><button class="secondary" data-demo="tech@demo.local">Technician</button><button class="secondary" data-demo="employee@demo.local">Employee</button></div>
+    </div>
+    <button class="text-button" id="auth-theme">Toggle dark mode</button>
+  </div>
+</section>
+<div class="shell" id="workspace" hidden>
+  <aside class="sidebar">
+    <div class="brand"><span class="logo">R</span><div><strong>Resolve<span>Desk</span></strong><small>IT SUPPORT</small></div></div>
+    <nav aria-label="Workspace">
+      <button class="nav active" data-view="tickets"><span class="nav-icon">▤</span><span id="nav-tickets-label">All tickets</span><span id="nav-count" class="nav-badge">0</span></button>
+      <button class="nav" data-view="queue"><span class="nav-icon">◎</span>Unassigned <span id="queue-count" class="nav-badge">0</span></button>
+      <button class="nav" data-view="overdue"><span class="nav-icon">◷</span>Overdue <span id="overdue-count" class="nav-badge">0</span></button>
+      <button class="nav" data-view="analytics"><span class="nav-icon">▥</span>Analytics</button>
+    </nav>
+    <div class="side-footer"><div class="online"><i></i> Local workspace</div><span>Demo · No external services</span></div>
+  </aside>
+  <main id="main">
+    <header class="topbar"><div class="crumb">Workspace <span>/</span> <strong id="crumb">All tickets</strong></div><div class="top-actions"><span id="current-user" class="user-label"></span><button class="secondary" id="theme">Dark mode</button><button class="secondary" id="refresh">↻ Refresh</button><button class="secondary" id="logout">Sign out</button></div></header>
+    <section class="content">
+      <div class="heading"><div><h1 id="heading">Service desk</h1><p id="subtitle">Track and resolve IT support requests.</p></div><div class="heading-actions"><button class="secondary" id="export" hidden>Export CSV</button><button class="primary" id="new-ticket">＋ New ticket</button></div></div>
+      <div id="notice" role="status" aria-live="polite"></div>
+      <section class="stats" aria-label="Ticket statistics">
+        <div class="stat"><span>All tickets</span><strong id="stat-total">0</strong><small>Across all statuses</small></div>
+        <div class="stat"><span>Open</span><strong id="stat-open">0</strong><small>Awaiting action</small></div>
+        <div class="stat"><span>In progress</span><strong id="stat-progress">0</strong><small>Being investigated</small></div>
+        <div class="stat"><span>Resolved</span><strong id="stat-resolved">0</strong><small>Completed requests</small></div>
+      <div class="stat overdue-stat"><span>Overdue</span><strong id="stat-overdue">0</strong><small>Missed resolution deadline</small></div>
+      </section>
+      <section id="ticket-panel" class="panel">
+        <div class="panel-head"><h2 id="ticket-title">Ticket queue</h2><span id="results" class="muted">0 tickets</span></div>
+        <div class="filters">
+          <label class="search"><span class="search-icon">⌕</span><input id="search" aria-label="Search tickets" placeholder="Search tickets by ID, title, or requester"></label>
+          <select id="status-filter" aria-label="Filter by status"><option value="">All statuses</option><option>Open</option><option>In progress</option><option>Waiting</option><option>Resolved</option></select>
+          <select id="priority-filter" aria-label="Filter by priority"><option value="">All priorities</option><option>Urgent</option><option>High</option><option>Medium</option><option>Low</option></select>
+          <select id="category-filter" aria-label="Filter by category"><option value="">All categories</option><option>Hardware</option><option>Software</option><option>Network</option><option>Account</option><option>Other</option></select>
+          <button class="text-button" id="clear">Clear</button>
+        </div>
+        <div class="table-wrap"><table><thead><tr><th>Ticket / requester</th><th>Category</th><th>Priority</th><th>Status</th><th>Assigned to</th><th>SLA deadline</th><th>Updated</th><th><span class="sr-only">View</span></th></tr></thead><tbody id="rows"></tbody></table><div id="empty" class="empty" hidden>No tickets match this view.</div></div>
+        <footer class="panel-foot">Select a ticket to manage its status, assignment and activity.</footer>
+      </section>
+      <section id="analytics" hidden>
+        <div class="charts"><section class="panel chart"><h2>Tickets by status</h2><div id="status-chart"></div></section><section class="panel chart"><h2>Tickets by priority</h2><div id="priority-chart"></div></section><section class="panel chart"><h2>Tickets by category</h2><div id="category-chart"></div></section><section class="panel chart"><h2>Workload by assignee</h2><div id="assignee-chart"></div></section></div>
+      </section>
+    </section>
+  </main>
+</div>
+<dialog id="ticket-dialog">
+  <form id="ticket-form">
+    <header class="dialog-head"><div><span class="muted" id="dialog-id">SUPPORT REQUEST</span><h2 id="dialog-title">Create ticket</h2></div><button type="button" id="close" class="icon-button" aria-label="Close dialog">×</button></header>
+    <div class="dialog-body">
+      <div id="form-error" role="alert"></div>
+      <label>Issue title<input name="title" maxlength="120" required placeholder="e.g. Unable to connect to VPN"></label>
+      <label>Requester<input name="requester" maxlength="80" readonly></label>
+      <div class="form-grid">
+        <label>Category<select name="category"><option>Hardware</option><option>Software</option><option>Network</option><option>Account</option><option>Other</option></select></label>
+        <label>Priority<select name="priority"><option>Low</option><option selected>Medium</option><option>High</option><option>Urgent</option></select></label>
+        <label id="assignee-label">Assign to<select name="assignee"><option>Unassigned</option><option>Alex Morgan</option><option>Sam Rivera</option><option>Taylor Brooks</option></select></label>
+        <label id="status-label">Status<select name="status"><option>Open</option><option>In progress</option><option>Waiting</option><option>Resolved</option></select></label>
+      </div>
+      <label>Description<textarea name="description" rows="3" maxlength="2000" required placeholder="Describe the issue and any troubleshooting already done."></textarea></label>
+      <div id="sla-details" class="sla-details" hidden></div><div id="edit-fields" hidden><label id="note-label">Add work note<textarea name="note" rows="2" maxlength="1000" placeholder="Document troubleshooting or resolution"></textarea></label><h3>Activity history</h3><ol id="history" class="history"></ol></div>
+    </div>
+    <footer class="dialog-foot"><button type="button" id="delete" class="danger" hidden>Delete ticket</button><div class="footer-spacer"></div><button type="button" id="cancel" class="secondary">Cancel</button><button id="save" class="primary" type="submit">Create ticket</button></footer>
+  </form>
+</dialog>
+<script src="/app.js" defer></script>
+</body>
+</html>
